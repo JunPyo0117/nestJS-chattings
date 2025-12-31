@@ -1,98 +1,252 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 💬 실시간 채팅 애플리케이션
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+NestJS와 Socket.IO를 활용한 실시간 채팅 애플리케이션입니다.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 📋 목차
 
-## Description
+- [기술 스택](#기술-스택)
+- [주요 기능](#주요-기능)
+- [프로젝트 구조](#프로젝트-구조)
+- [시작하기](#시작하기)
+- [환경 변수 설정](#환경-변수-설정)
+- [Socket.IO 이벤트](#socketio-이벤트)
+- [API 구조](#api-구조)
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+---
 
-## Project setup
+## 🛠 기술 스택
 
-```bash
-$ npm install
+### Backend
+- **NestJS** - Node.js 프레임워크
+- **Socket.IO** - 실시간 양방향 통신
+- **MongoDB** - 데이터베이스
+- **Mongoose** - MongoDB ODM
+- **TypeScript** - 타입 안정성
+
+### Frontend
+- **Handlebars (HBS)** - 템플릿 엔진
+- **Socket.IO Client** - 클라이언트 WebSocket 라이브러리
+
+---
+
+## ✨ 주요 기능
+
+- ✅ 실시간 채팅 메시지 전송 및 수신
+- ✅ 사용자 연결/해제 알림
+- ✅ 중복 사용자명 자동 처리
+- ✅ 채팅 메시지 DB 저장
+- ✅ 사용자 정보 관리
+
+---
+
+## 📁 프로젝트 구조
+
+```
+chattings/
+├── src/
+│   ├── chats/                    # 채팅 모듈
+│   │   ├── chats.gateway.ts     # WebSocket Gateway
+│   │   ├── chats.module.ts      # 채팅 모듈 설정
+│   │   └── models/              # 데이터 모델
+│   │       ├── chattings.model.ts
+│   │       └── sockets.model.ts
+│   ├── app.module.ts            # 루트 모듈
+│   └── main.ts                  # 애플리케이션 진입점
+├── public/                      # 정적 파일
+│   ├── js/
+│   │   └── scripts.js          # 클라이언트 Socket.IO 코드
+│   └── css/
+│       └── styles.css
+├── views/                       # 템플릿 파일
+│   └── index.hbs
+└── package.json
 ```
 
-## Compile and run the project
+---
+
+## 🚀 시작하기
+
+### 1. 의존성 설치
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm install
 ```
 
-## Run tests
+### 2. 환경 변수 설정
+
+`.env` 파일을 생성하고 다음 내용을 추가하세요:
+
+```env
+MONGODB_URI=mongodb://localhost:27017/chattings
+PORT=8000
+MODE=dev
+```
+
+### 3. 애플리케이션 실행
 
 ```bash
-# unit tests
-$ npm run test
+# 개발 모드 (watch mode)
+npm run start:dev
 
-# e2e tests
-$ npm run test:e2e
+# 프로덕션 모드
+npm run start:prod
 
-# test coverage
-$ npm run test:cov
+# 일반 모드
+npm run start
 ```
 
-## Deployment
+### 4. 접속
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+브라우저에서 `http://localhost:8000` 접속
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+---
+
+## ⚙️ 환경 변수 설정
+
+| 변수명 | 설명 | 기본값 | 필수 |
+|--------|------|--------|------|
+| `MONGODB_URI` | MongoDB 연결 URI | - | ✅ |
+| `PORT` | 서버 포트 | `8000` | ❌ |
+| `MODE` | 실행 모드 (`dev` / `prod`) | - | ❌ |
+
+**예시:**
+```env
+MONGODB_URI=mongodb://localhost:27017/chattings
+PORT=8000
+MODE=dev
+```
+
+---
+
+## 📡 Socket.IO 이벤트
+
+### 클라이언트 → 서버
+
+#### `new_user`
+사용자 등록
+
+```javascript
+socket.emit('new_user', username, (data) => {
+  // data: 최종 사용자명 (중복 시 수정됨)
+});
+```
+
+#### `submit_chat`
+채팅 메시지 전송
+
+```javascript
+socket.emit('submit_chat', message);
+```
+
+### 서버 → 클라이언트
+
+#### `user_connected`
+새 사용자 연결 알림
+
+```javascript
+socket.on('user_connected', (username) => {
+  // username: 연결된 사용자명
+});
+```
+
+#### `new_chat`
+새 채팅 메시지 수신
+
+```javascript
+socket.on('new_chat', (data) => {
+  // data: { chat: "메시지", username: "사용자명" }
+});
+```
+
+#### `user_disconnected`
+사용자 연결 해제 알림
+
+```javascript
+socket.on('user_disconnected', (username) => {
+  // username: 연결 해제된 사용자명
+});
+```
+
+---
+
+## 🗄 API 구조
+
+### WebSocket Gateway
+
+**네임스페이스:** `/chattings`
+
+**주요 메서드:**
+- `handleConnection()` - 클라이언트 연결 처리
+- `handleDisconnect()` - 클라이언트 연결 해제 처리
+- `handleNewUser()` - 사용자 등록 처리
+- `handleSubmitChat()` - 채팅 메시지 처리
+
+### 데이터 모델
+
+#### Socket (사용자 정보)
+```typescript
+{
+  id: string;        // 소켓 ID (고유값)
+  username: string;   // 사용자명
+  createdAt: Date;   // 생성 시간
+  updatedAt: Date;   // 수정 시간
+}
+```
+
+#### Chatting (채팅 메시지)
+```typescript
+{
+  user: {
+    _id: ObjectId;    // Socket 참조
+    id: string;       // 소켓 ID
+    username: string; // 사용자명
+  };
+  chat: string;       // 채팅 메시지
+  createdAt: Date;    // 생성 시간
+  updatedAt: Date;    // 수정 시간
+}
+```
+
+---
+
+## 📝 스크립트
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# 개발 모드 실행
+npm run start:dev
+
+# 프로덕션 빌드
+npm run build
+
+# 프로덕션 실행
+npm run start:prod
+
+# 코드 포맷팅
+npm run format
+
+# 린트 검사 및 수정
+npm run lint
+
+# 테스트 실행
+npm run test
+
+# 테스트 커버리지
+npm run test:cov
+
+# E2E 테스트
+npm run test:e2e
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
+## 📚 참고 자료
 
-Check out a few resources that may come in handy when working with NestJS:
+- [NestJS 공식 문서](https://docs.nestjs.com)
+- [Socket.IO 공식 문서](https://socket.io/docs/v4)
+- [Mongoose 공식 문서](https://mongoosejs.com/docs)
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+---
 
-## Support
+## 📄 라이선스
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+이 프로젝트는 MIT 라이선스를 따릅니다.
